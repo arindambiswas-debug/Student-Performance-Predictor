@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Server Resource Utilization</h1>
+<p class="muted">Live CPU, memory and disk usage of the machine hosting this app (your EC2 instance). Refreshes every 2 seconds.</p>
+<div class="grid">
+  <div class="card"><h2>CPU</h2><p class="big" id="cpu">–</p><p class="muted" id="cores"></p></div>
+  <div class="card"><h2>Memory</h2><p class="big" id="mem">–</p><p class="muted" id="memdet"></p></div>
+  <div class="card"><h2>Disk</h2><p class="big" id="disk">–</p></div>
+  <div class="card"><h2>App</h2><p class="muted" id="up"></p><p class="muted" id="req"></p></div>
+</div>
+<div class="card"><h2>CPU &amp; memory over time</h2><canvas id="live"></canvas></div>
+
+<script>
+const chart = new Chart(document.getElementById("live"), { type:"line",
+  data:{ labels:[], datasets:[
+    { label:"CPU %", data:[], borderColor:"#2563eb", tension:.3 },
+    { label:"Memory %", data:[], borderColor:"#10b981", tension:.3 } ] },
+  options:{ animation:false, scales:{ y:{ min:0, max:100 } } } });
+async function tick(){
+  const d = await (await fetch("/api/resources")).json();
+  cpu.textContent = d.cpu_percent + "%"; cores.textContent = d.cpu_cores + " vCPU";
+  mem.textContent = d.mem_percent + "%"; memdet.textContent = d.mem_used_mb + " / " + d.mem_total_mb + " MB";
+  disk.textContent = d.disk_percent + "%";
+  up.textContent = "Uptime: " + d.uptime_min + " min"; req.textContent = "Requests served: " + d.requests_served;
+  const t = new Date().toLocaleTimeString();
+  chart.data.labels.push(t); chart.data.datasets[0].data.push(d.cpu_percent); chart.data.datasets[1].data.push(d.mem_percent);
+  if (chart.data.labels.length > 30) { chart.data.labels.shift(); chart.data.datasets.forEach(s => s.data.shift()); }
+  chart.update();
+}
+tick(); setInterval(tick, 2000);
+</script>
+{% endblock %}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Student Performance Predictor{% endblock %}</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+  :root { --bg:#f4f6fb; --card:#fff; --ink:#1f2937; --muted:#6b7280; --brand:#2563eb; --line:#e5e7eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,Segoe UI,Arial,sans-serif; background:var(--bg); color:var(--ink); }
+  nav { background:var(--brand); padding:14px 24px; display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+  nav b { color:#fff; font-size:18px; margin-right:auto; }
+  nav a { color:#dbeafe; text-decoration:none; font-weight:500; }
+  nav a:hover { color:#fff; }
+  main { max-width:1000px; margin:28px auto; padding:0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; margin-bottom:20px; }
+  h1,h2 { margin-top:0; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; font-size:15px; }
+  button { background:var(--brand); color:#fff; border:0; padding:12px 22px; border-radius:8px; font-size:16px; cursor:pointer; margin-top:18px; }
+  button:hover { opacity:.9; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .err { background:#fee2e2; color:#991b1b; padding:10px 14px; border-radius:8px; margin-bottom:14px; }
+  .big { font-size:56px; font-weight:700; color:var(--brand); margin:0; }
+  .muted { color:var(--muted); font-size:14px; }
+  table { width:100%; border-collapse:collapse; }
+  th,td { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  canvas { max-width:100%; }
+</style>
+</head>
+<body>
+<nav>
+  <b>🎓 Student Performance Predictor</b>
+  <a href="/">Predict</a>
+  <a href="/analytics">Analytics</a>
+  <a href="/resources">Resource Monitor</a>
+</nav>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

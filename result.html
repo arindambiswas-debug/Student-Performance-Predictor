@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="text-align:center">
+  <p class="muted">Predicted final marks</p>
+  <p class="big">{{ marks }}</p>
+  <h2>Grade: {{ grade }}</h2>
+  <a href="/">← Predict another student</a>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>Student vs class average</h2>
+    <canvas id="cmp"></canvas>
+  </div>
+  <div class="card">
+    <h2>What drives the prediction</h2>
+    <p class="muted">Model weights (standardised): larger = more influence.</p>
+    <canvas id="coef"></canvas>
+  </div>
+</div>
+
+<script>
+const labels = ["Attendance","Study hrs","Prev marks","Assignment","Sleep hrs"];
+const keys = ["attendance","study_hours","previous_marks","assignment_score","sleep_hours"];
+const inp = {{ inputs | tojson }}, avg = {{ averages | tojson }}, coef = {{ stats.coefficients | tojson }};
+new Chart(document.getElementById("cmp"), {
+  type: "bar",
+  data: { labels, datasets: [
+    { label: "This student", data: keys.map(k => inp[k]), backgroundColor: "#2563eb" },
+    { label: "Class average", data: keys.map(k => avg[k]), backgroundColor: "#9ca3af" } ] }
+});
+new Chart(document.getElementById("coef"), {
+  type: "bar",
+  data: { labels, datasets: [{ label: "Weight", data: keys.map(k => coef[k]), backgroundColor: "#10b981" }] },
+  options: { indexAxis: "y" }
+});
+</script>
+{% endblock %}

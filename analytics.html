@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dataset Analytics</h1>
+<div class="grid">
+  <div class="card"><h2>Final marks distribution</h2><canvas id="hist"></canvas></div>
+  <div class="card"><h2>Grade split</h2><canvas id="grades"></canvas></div>
+  <div class="card"><h2>Study hours vs final marks</h2><canvas id="scatter"></canvas></div>
+  <div class="card"><h2>Correlation with final marks</h2><canvas id="corr"></canvas></div>
+</div>
+
+<div class="card">
+  <h2>Summary statistics</h2>
+  <table>
+    <tr><th>Feature</th><th>Mean</th><th>Std dev</th><th>Min</th><th>Max</th></tr>
+    {% for r in summary %}
+    <tr><td>{{ r.index }}</td><td>{{ r['mean'] }}</td><td>{{ r['std'] }}</td><td>{{ r['min'] }}</td><td>{{ r['max'] }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<script>
+new Chart(document.getElementById("hist"), { type:"bar",
+  data:{ labels:{{ hist_labels|tojson }}, datasets:[{ label:"Students", data:{{ hist_values|tojson }}, backgroundColor:"#2563eb" }] } });
+new Chart(document.getElementById("grades"), { type:"doughnut",
+  data:{ labels:{{ grade_labels|tojson }}, datasets:[{ data:{{ grade_values|tojson }},
+  backgroundColor:["#10b981","#3b82f6","#f59e0b","#f97316","#ef4444"] }] } });
+new Chart(document.getElementById("scatter"), { type:"scatter",
+  data:{ datasets:[{ label:"Student", data:{{ scatter|tojson }}, backgroundColor:"#2563eb" }] },
+  options:{ scales:{ x:{ title:{display:true,text:"Study hours/day"} }, y:{ title:{display:true,text:"Final marks"} } } } });
+new Chart(document.getElementById("corr"), { type:"bar",
+  data:{ labels:{{ corr_labels|tojson }}, datasets:[{ label:"Correlation", data:{{ corr_values|tojson }}, backgroundColor:"#10b981" }] },
+  options:{ indexAxis:"y" } });
+</script>
+{% endblock %}

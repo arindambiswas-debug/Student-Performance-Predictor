@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Enter Student Academic Details</h1>
+  <p class="muted">Model accuracy: R² = {{ stats.r2 }} &nbsp;|&nbsp; Average error ≈ {{ stats.mae }} marks</p>
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
+  <form method="post" action="/predict">
+    <div class="grid">
+      <div><label>Attendance (%)</label>
+        <input type="number" step="0.1" name="attendance" min="0" max="100" required></div>
+      <div><label>Study hours per day</label>
+        <input type="number" step="0.1" name="study_hours" min="0" max="16" required></div>
+      <div><label>Previous exam marks (%)</label>
+        <input type="number" step="0.1" name="previous_marks" min="0" max="100" required></div>
+      <div><label>Assignment score (%)</label>
+        <input type="number" step="0.1" name="assignment_score" min="0" max="100" required></div>
+      <div><label>Sleep hours per day</label>
+        <input type="number" step="0.1" name="sleep_hours" min="0" max="16" required></div>
+    </div>
+    <button type="submit">Predict Performance</button>
+  </form>
+</div>
+{% endblock %}
